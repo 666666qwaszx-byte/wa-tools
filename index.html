@@ -166,7 +166,7 @@ footer button{background:none;border:0;color:var(--green);font-family:inherit;fo
     <div class="card">
       <h2 class="sec">كود QR للرقم</h2>
       <div class="qr-wrap"><canvas id="qr" width="600" height="600"></canvas></div>
-      <p class="note">افتح واتساب ← الإعدادات ← الكود الشخصي/الماسح ← امسح الكود. الكود بيفتح شات مع الرقم اللي فوق.</p>
+      <p class="note">امسح الكود بكاميرا الموبايل، أو من ماسح واتساب (شاشة الشاتات ← أيقونة الكاميرا/QR جنب البحث). الكود بيفتح شات مع الرقم اللي فوق.</p>
       <button class="btn" id="btnQrDl">نزّل صورة الكود</button>
       <button class="btn ghost" id="btnCopyQr">انسخ اللينك اللي جوه الكود</button>
     </div>
@@ -2645,8 +2645,8 @@ var qrcode = function() {
     { n: 'أقواس ركنية', f: function (t) { return '⌜ ' + t + ' ⌝'; } },
     { n: 'سهمين', f: function (t) { return '»»—— ' + t + ' ——««'; } },
     { n: 'خط فاصل', f: function (t) { return '◈ ─────── ' + t + ' ─────── ◈'; } },
-    { n: 'تمديد الحروف', f: function (t) { return t.split('').join('ـ') ; } },
-    { n: 'حروف متباعدة', f: function (t) { return t.split('').join(' '); } },
+    { n: 'تمديد الحروف', f: function (t) { return t.split(/\s+/).map(function (w) { return w.split('').join('ـ'); }).join(' '); } },
+    { n: 'حروف متباعدة', f: function (t) { return t.split(/\s+/).map(function (w) { return w.split('').join(' '); }).join('   '); } },
     { n: 'قمر ونجمة', f: function (t) { return '☾ ⋆ ' + t + ' ⋆ ☽'; } },
     { n: 'مربعات', f: function (t) { return '▫▪ ' + t + ' ▪▫'; } },
     { n: 'إكليل', f: function (t) { return '༺ ' + t + ' ༻'; } },
